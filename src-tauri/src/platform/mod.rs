@@ -359,6 +359,24 @@ pub fn edge_point(r: Rect, edge: Edge, along: f64, inset: f64) -> (f64, f64) {
     }
 }
 
+/// Bounding box of `screens`.
+pub fn bounds(screens: &[Rect]) -> Rect {
+    let x = screens.iter().map(|s| s.x).fold(f64::INFINITY, f64::min);
+    let y = screens.iter().map(|s| s.y).fold(f64::INFINITY, f64::min);
+    let r = screens.iter().map(|s| s.x + s.w).fold(f64::NEG_INFINITY, f64::max);
+    let b = screens.iter().map(|s| s.y + s.h).fold(f64::NEG_INFINITY, f64::max);
+    Rect { x, y, w: r - x, h: b - y }
+}
+
+/// The pixel on some screen closest to `(x, y)`: the cursor never sits in the gaps between monitors.
+pub(crate) fn nearest(screens: &[Rect], x: f64, y: f64) -> (f64, f64) {
+    screens
+        .iter()
+        .map(|s| (x.clamp(s.x, s.x + s.w - 1.0), y.clamp(s.y, s.y + s.h - 1.0)))
+        .min_by(|a, b| ((a.0 - x).powi(2) + (a.1 - y).powi(2)).total_cmp(&((b.0 - x).powi(2) + (b.1 - y).powi(2))))
+        .unwrap_or((x, y))
+}
+
 /// Calibrated segment of one monitor edge. `start`/`end` are fractions along the edge
 /// (top→bottom or left→right); `reach` is the activation depth in px.
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]

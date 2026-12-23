@@ -9,7 +9,7 @@
 
 use crate::{
     network::secure::{self, Stream, Tls},
-    platform::{clipboard_text, edge_point, set_clipboard_text, Captured, Edge, Gesture, Injected, InputEvent, KeyText, Portal, Rect, SpatialPlatformEngine, Typed, LOCK_SCAN},
+    platform::{bounds, clipboard_text, edge_point, nearest, set_clipboard_text, Captured, Edge, Gesture, Injected, InputEvent, KeyText, Portal, Rect, SpatialPlatformEngine, Typed, LOCK_SCAN},
 };
 use std::{
     future::Future,
@@ -402,24 +402,6 @@ pub enum Applied {
 /// Client: a file drag here was handed to the Main (transfer batch id); the next push through the
 /// entry edge returns even with the button held. 0 = none.
 pub static DRAG_OUT: AtomicU64 = AtomicU64::new(0);
-
-/// Bounding box of `screens`.
-pub fn bounds(screens: &[Rect]) -> Rect {
-    let x = screens.iter().map(|s| s.x).fold(f64::INFINITY, f64::min);
-    let y = screens.iter().map(|s| s.y).fold(f64::INFINITY, f64::min);
-    let r = screens.iter().map(|s| s.x + s.w).fold(f64::NEG_INFINITY, f64::max);
-    let b = screens.iter().map(|s| s.y + s.h).fold(f64::NEG_INFINITY, f64::max);
-    Rect { x, y, w: r - x, h: b - y }
-}
-
-/// The pixel on some screen closest to `(x, y)`: the cursor never sits in the gaps between monitors.
-pub(crate) fn nearest(screens: &[Rect], x: f64, y: f64) -> (f64, f64) {
-    screens
-        .iter()
-        .map(|s| (x.clamp(s.x, s.x + s.w - 1.0), y.clamp(s.y, s.y + s.h - 1.0)))
-        .min_by(|a, b| ((a.0 - x).powi(2) + (a.1 - y).powi(2)).total_cmp(&((b.0 - x).powi(2) + (b.1 - y).powi(2))))
-        .unwrap_or((x, y))
-}
 
 impl Receiver {
     /// The sender's right edge meets our left edge, etc.

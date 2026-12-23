@@ -2011,7 +2011,7 @@ fn spawn_kvm_receiver(app: AppHandle, engine: Arc<dyn SpatialPlatformEngine>, st
                 return None;
             }
             // the whole entry edge leads back to the driver: files dragged there and dropped go to it (reach = Calibrate's REACH)
-            let band = Portal { edge, monitor: kvm::bounds(&screens), start: 0.0, end: 1.0, reach: 120.0 };
+            let band = Portal { edge, monitor: platform::bounds(&screens), start: 0.0, end: 1.0, reach: 120.0 };
             let (placed, alias) = {
                 let state = app.state::<AppState>();
                 let mut s = state.lock().unwrap();

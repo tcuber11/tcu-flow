@@ -4,8 +4,7 @@
 //! another device); input goes in through two uinput devices. Both need `allow_input` once.
 //! X11 says where the pointer is; Wayland tells no client, so there it is followed from the devices' moves.
 
-use super::{Captured, CursorSample, Injected, InputEvent, Rect, SpatialPlatformEngine};
-use crate::kvm::{bounds, nearest};
+use super::{bounds, nearest, Captured, CursorSample, Injected, InputEvent, Rect, SpatialPlatformEngine};
 use evdev::{
     uinput::VirtualDevice, AbsInfo, AbsoluteAxisCode, AttributeSet, BusType, Device, EventType, InputId, KeyCode, PropType, RelativeAxisCode,
     SynchronizationCode, UinputAbsSetup,
