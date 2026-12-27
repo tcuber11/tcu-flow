@@ -28,7 +28,7 @@
 /* the app's soft-clay world (src/index.css): one set of tokens, light by default, dark by the OS */
 :root{
   --ink:#eceef6;--raised:#fff;--sunken:#f1f2f8;--fg:#1c1f33;--muted:#5f6580;--faint:#686e88;--line:rgb(30 40 90/.1);--tint:#1c1f33;
-  --accent:#5b63f0;--accent-fill:#5b63f0;--accent-ink:color-mix(in oklab,var(--accent) 78%,black);--on-accent:#fff;--warm:#ee7a3e;
+  --accent:#5b63f0;--accent-fill:#5b63f0;--accent-ink:color-mix(in oklab,var(--accent) 78%,black);--on-accent:#fff;--warm:#ee7a3e;--warn:#a34700;
   --blue-ink:var(--accent-ink); /* older name, still used by the translation strings */
   --page:linear-gradient(180deg,#eceef7 0%,#f3efe9 100%);
   --clay:inset 0 1.5px 0 rgb(255 255 255/.9),inset 0 -3px 0 rgb(40 50 110/.06),0 2px 4px -1px rgb(40 50 110/.08),0 16px 32px -16px rgb(40 50 110/.35);
@@ -44,7 +44,7 @@
 }
 @media(prefers-color-scheme:dark){:root{
   --ink:#14152a;--raised:#23254a;--sunken:#1b1d3a;--fg:#eef0ff;--muted:#a7abc9;--faint:#9a9ebd;--line:rgb(255 255 255/.09);--tint:#fff;
-  --accent:#7b82ff;--accent-ink:color-mix(in oklab,var(--accent) 78%,white);
+  --accent:#7b82ff;--accent-ink:color-mix(in oklab,var(--accent) 78%,white);--warn:#ffb340;
   --page:linear-gradient(180deg,#14152a 0%,#1b1530 100%);
   --clay:inset 0 1.5px 0 rgb(255 255 255/.08),inset 0 -3px 0 rgb(0 0 0/.25),0 16px 32px -16px rgb(0 0 0/.7);
   --clay-key:inset 0 1.5px 0 rgb(255 255 255/.18),inset 0 -4px 0 rgb(0 0 0/.3),0 10px 18px -10px rgb(0 0 0/.8);
@@ -193,6 +193,7 @@ section{padding:104px 0}
 .card{background:var(--raised);box-shadow:var(--clay);border-radius:28px;padding:30px 26px;text-align:left}
 .card h3{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
 .card h3 svg{width:24px;height:24px}
+.pill{margin-left:auto;padding:4px 10px;border-radius:999px;font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--warn);background:color-mix(in oklab,var(--warn) 12%,transparent)}
 .card p{margin-top:10px;color:var(--muted);font-size:14px}
 .card .btn{margin-top:20px;width:100%}
 .card .arm{margin-top:12px;font-size:13px;color:var(--faint)}
@@ -386,7 +387,7 @@ footer a{display:inline-block;padding:4px 0;color:var(--muted);text-decoration:u
       </ol>
     </article>
     <article class="card rise" id="card-linux">
-      <h3><svg><use href="#i-monitor"/></svg>Linux</h3>
+      <h3><svg><use href="#i-monitor"/></svg>Linux<span class="pill" data-i="dl.beta">Eksperimental</span></h3>
       <p data-i="dl.linux.p">x86-64. Paket .deb (Ubuntu/Debian), .rpm (Fedora), atau AppImage untuk distro lain.</p>
       <a class="btn btn-blue" href="https://github.com/tcuber11/tcu-flow/releases/latest" data-dl="linux"><svg><use href="#i-download"/></svg><span data-i="dl.linux.btn">Unduh .deb</span></a>
       <ol>
@@ -395,7 +396,7 @@ footer a{display:inline-block;padding:4px 0;color:var(--muted);text-decoration:u
       </ol>
     </article>
     <article class="card rise" id="card-android">
-      <h3><svg><use href="#i-phone"/></svg>Android</h3>
+      <h3><svg><use href="#i-phone"/></svg>Android<span class="pill" data-i="dl.beta">Eksperimental</span></h3>
       <p data-i="dl.android.p">HP dan tablet Android 10+. Touchpad untuk mengendalikan komputer, clipboard dan kirim file.</p>
       <a class="btn btn-blue" href="https://github.com/tcuber11/tcu-flow/releases/latest" data-dl="android"><svg><use href="#i-download"/></svg><span data-i="dl.android.btn">Unduh APK</span></a>
       <ol>
@@ -445,7 +446,7 @@ const EN = {
   "hero.h1":"One keyboard.<br>Two computers. <em>One desk.</em>",
   "hero.sub":"Push the cursor through the glowing edge of your screen and it lands on the computer next to it. Keyboard, clipboard and files follow. macOS, Windows, Linux and Android, on your own local network.",
   "hero.cta":"Download free","alt.mac":"Also for <a href=\"#unduh\">Windows, Linux and Android</a>","alt.win":"Also for <a href=\"#unduh\">macOS, Linux and Android</a>","alt.other":"For <a href=\"#unduh\">macOS, Windows, Linux and Android</a>","alt.linux":"Also for <a href=\"#unduh\">macOS, Windows and Android</a>","alt.android":"Also for <a href=\"#unduh\">macOS, Windows and Linux</a>",
-  "dl.linux.p":"x86-64. A .deb (Ubuntu/Debian), .rpm (Fedora), or an AppImage for anything else.","dl.linux.btn":"Download .deb","dl.linux.1":"Every package is on the <a href=\"https://github.com/tcuber11/tcu-flow/releases/latest\">release page</a>; X11, or Wayland through XWayland.","dl.linux.2":"To be controlled: run <code>tcuflow --allow-input</code> once (<em>uinput</em> access).",
+  "dl.beta":"Experimental","dl.linux.p":"x86-64. A .deb (Ubuntu/Debian), .rpm (Fedora), or an AppImage for anything else.","dl.linux.btn":"Download .deb","dl.linux.1":"Every package is on the <a href=\"https://github.com/tcuber11/tcu-flow/releases/latest\">release page</a>; X11, or Wayland through XWayland.","dl.linux.2":"To be controlled: run <code>tcuflow --allow-input</code> once (<em>uinput</em> access).",
   "dl.android.p":"Phones and tablets on Android 10+. A touchpad that drives a computer, plus clipboard and file sending.","dl.android.btn":"Download APK","dl.android.1":"Outside the Play Store: allow <em>Install unknown apps</em> for your browser when asked.","dl.android.2":"To let a computer's cursor move onto the phone: follow <em>Set up</em> in the app (Wireless debugging, once).",
   "check.1":"Free and open source","check.2":"No account, no cloud","check.3":"macOS, Windows, Linux and Android","check.4":"Clipboard and files cross too",
   "demo.cap":"The cursor enters the glowing edge and appears on the other computer. Push it back out the far side to come home.",
