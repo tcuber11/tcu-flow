@@ -7,7 +7,11 @@
 <meta name="description" content="Dorong kursor melewati tepi layar yang menyala dan ia muncul di komputer sebelahnya. Keyboard, clipboard, dan file ikut pindah. Mac dan Windows, jaringan lokal, tanpa akun.">
 <meta property="og:title" content="TCuFlow — Satu keyboard. Dua komputer.">
 <meta property="og:description" content="Mouse, keyboard, clipboard, dan file mengalir antara Mac dan Windows di mejamu. Tanpa cloud, tanpa akun.">
-<meta property="og:image" content="assets/icon.png">
+<meta property="og:url" content="https://tcuber11.github.io/tcu-flow/">
+<meta property="og:image" content="https://tcuber11.github.io/tcu-flow/promo/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eceef7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#14152a" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +23,7 @@
   FIRST VIEWPORT: nav; headline two lines; one-sentence subline; OS-aware download button with the other OS as a text link; four truth checks; the two-screen demo begins below the fold line.
   FORM: brief-pinned (owner's reference: the LOKA site structure); code-led.
 -->
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* the app's soft-clay world (src/index.css): one set of tokens, light by default, dark by the OS */
 :root{
@@ -78,11 +83,11 @@ p{text-wrap:pretty;margin:0}
 .links{display:flex;gap:26px;margin-left:auto;font-weight:500;color:var(--muted)}
 .links a:hover{color:var(--fg)}
 .lang{display:flex;background:var(--sunken);box-shadow:var(--clay-dip);border-radius:999px;padding:3px;font:600 12px var(--sans)}
-.lang button{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;color:var(--muted);transition:color .2s}
+.lang button{all:unset;cursor:pointer;min-width:38px;box-sizing:border-box;text-align:center;padding:9px 10px;border-radius:999px;color:var(--muted);transition:color .2s}
 .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lang button[aria-pressed=true]{background:var(--raised);color:var(--fg);box-shadow:var(--clay-key)}
 .nav .btn{height:44px;padding:0 20px}
-@media(max-width:860px){.links{display:none}}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
 @media(max-width:480px){.nav .wrap{gap:10px}.nav .btn{padding:0 14px;height:40px}.brand{font-size:16px}.brand svg{width:28px;height:28px}}
 
 /* hero */
@@ -126,8 +131,11 @@ p{text-wrap:pretty;margin:0}
 .file svg{width:28px;height:28px;margin:0 auto 6px;color:var(--accent-ink)}
 @keyframes file{0%,64%{opacity:0;transform:translateY(8px)}72%,100%{opacity:1;transform:none}}
 .demo .cap{grid-column:1/-1;text-align:center;font-size:14px;color:var(--faint)}
-@media(max-width:720px){.demo{grid-template-columns:1fr;gap:18px}.screen.mac .edge{right:auto;left:22%;right:22%;top:auto;bottom:-1px;width:auto;height:5px}.screen.win .edge{left:22%;right:22%;top:-1px;bottom:auto;width:auto;height:5px}.flo,.file{display:none}}
-@media(prefers-reduced-motion:reduce){.flo,.file,.edge{animation:none!important}.flo{left:62%;opacity:1}.screen.win .flo{left:14%}.file{opacity:1}}
+@media(max-width:720px){.demo{grid-template-columns:1fr;gap:18px}.screen.mac .edge{right:auto;left:22%;right:22%;top:auto;bottom:-1px;width:auto;height:5px}.screen.win .edge{left:22%;right:22%;top:-1px;bottom:auto;width:auto;height:5px}.flo,.screen.win .flo{left:calc(34% - 35px);top:42%;animation-name:cross-down}.screen.win .flo{animation-name:land-down}.file{right:9%;top:44%}}
+@keyframes cross-down{0%,38%{top:42%;opacity:1}50%{top:104%;opacity:1}51%,100%{top:104%;opacity:0}}
+@keyframes land-down{0%,50%{top:-34%;opacity:0}51%{opacity:1}62%,100%{top:40%;opacity:1}}
+@media(prefers-reduced-motion:reduce){.flo,.file,.edge{animation:none!important}.flo{opacity:1}.screen.win .flo{left:14%}.file{opacity:1}}
+@media(prefers-reduced-motion:reduce) and (max-width:720px){.screen.win .flo{left:calc(34% - 35px)}}
 
 /* video */
 .frame{background:var(--raised);box-shadow:var(--clay);border-radius:28px;padding:10px}
@@ -135,6 +143,7 @@ p{text-wrap:pretty;margin:0}
 
 /* sections */
 section{padding:104px 0}
+@media(max-width:720px){section{padding:64px 0}}
 .eyebrowless h2{font-size:clamp(30px,4.2vw,48px);font-weight:800;line-height:1.08}
 .lead{margin-top:16px;max-width:52ch;color:var(--muted);font-size:18px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
@@ -167,7 +176,7 @@ section{padding:104px 0}
 
 .shots{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .shot{margin:0;background:var(--raised);box-shadow:var(--clay);border-radius:28px;padding:10px}
-.shot img{width:100%;height:420px;object-fit:cover;object-position:top;border-radius:20px}
+.shot img{width:100%;background:var(--sunken);height:420px;object-fit:cover;object-position:top;border-radius:20px}
 .shot figcaption{padding:12px 10px 4px;font-size:13px;color:var(--faint)}
 @media(max-width:720px){.shots{grid-template-columns:1fr}.shot img{height:300px}}
 
@@ -188,7 +197,8 @@ section{padding:104px 0}
 .card .btn{margin-top:20px;width:100%}
 .card .arm{margin-top:12px;font-size:13px;color:var(--faint)}
 .card .arm a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.card ol{margin:18px 0 0;padding-left:18px;color:var(--faint);font-size:13px;display:grid;gap:6px}
+.card ol a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.card ol{margin:18px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
 .note{margin-top:22px;font-size:13px;color:var(--faint)}
 @media(max-width:720px){.dl .cards{grid-template-columns:1fr}}
 
@@ -203,11 +213,11 @@ details p{padding:0 0 22px;color:var(--muted);max-width:62ch}
 
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a{display:inline-block;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
-.rise{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rise.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+.js .rise{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -249,16 +259,16 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#"><svg><use href="#flo-blue"/></svg>TCuFlow</a>
-    <nav class="links" aria-label="Halaman">
+    <nav class="links" data-a="nav" aria-label="Halaman">
       <a href="#cara" data-i="nav.how">Cara kerja</a>
       <a href="#fitur" data-i="nav.features">Fitur</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/tcuber11/tcu-flow">GitHub</a>
     </nav>
     <a class="btn btn-blue" href="#unduh" data-i="nav.download">Download</a>
-    <div class="lang" role="group" aria-label="Bahasa">
-      <button type="button" data-lang="id" aria-pressed="true">ID</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang" role="group" data-a="lang" aria-label="Bahasa">
+      <button type="button" data-lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
@@ -279,7 +289,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     <li><svg><use href="#check"/></svg><span data-i="check.4">Clipboard dan file ikut pindah</span></li>
   </ul>
 
-  <div class="demo" aria-label="Flo menyeberang dari Mac ke Windows">
+  <div class="demo" role="group" data-a="demo" aria-label="Flo menyeberang dari Mac ke Windows">
     <div class="screen mac">
       <div class="bar"><svg width="14" height="14" style="color:var(--fg)"><use href="#apple"/></svg><b>TCuFlow</b> File Edit</div>
       <span class="os">macOS</span>
@@ -299,7 +309,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
 <section id="video" class="wrap eyebrowless" style="padding-top:40px">
   <div class="rise frame">
-    <video id="promo" controls playsinline preload="metadata" poster="promo/poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:var(--sunken)" aria-label="Video 46 detik: cara kerja TCuFlow">
+    <video id="promo" controls playsinline preload="metadata" poster="promo/poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:var(--sunken)" data-a="video" aria-label="Video 46 detik: cara kerja TCuFlow">
       <source id="promo-src" src="promo/promo.mp4" type="video/mp4">
     </video>
   </div>
@@ -332,8 +342,8 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     </ul>
   </div>
   <div class="shots">
-    <figure class="shot rise"><img src="assets/app-light.png" alt="TCuFlow dalam mode terang: panel Discovery dengan dua komputer, satu sudah terhubung" loading="lazy"><figcaption data-i="shot.light">Mode terang. Komputer terhubung ditandai cincin biru.</figcaption></figure>
-    <figure class="shot rise"><img src="assets/app-dark.png" alt="TCuFlow dalam mode gelap" loading="lazy"><figcaption data-i="shot.dark">Mode gelap, tampilan yang sama.</figcaption></figure>
+    <figure class="shot rise"><img src="assets/app-light.png" data-a="light" alt="TCuFlow dalam mode terang: panel Discovery dengan dua komputer, satu sudah terhubung" width="860" height="1700" loading="lazy"><figcaption data-i="shot.light">Mode terang. Komputer terhubung ditandai cincin biru.</figcaption></figure>
+    <figure class="shot rise"><img src="assets/app-dark.png" data-a="dark" alt="TCuFlow dalam mode gelap" width="860" height="1700" loading="lazy"><figcaption data-i="shot.dark">Mode gelap, tampilan yang sama.</figcaption></figure>
   </div>
 </section>
 
@@ -348,7 +358,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
         <li><svg><use href="#i-lock"/></svg><span data-i="sec.4">Tanpa akun, tanpa server, tanpa telemetri. Kode sumbernya terbuka.</span></li>
       </ul>
     </div>
-    <div class="code" role="img" aria-label="Contoh kode keamanan 7 3 1 2 0 4"><span>7</span><span>3</span><span>1</span><span>2</span><span>0</span><span>4</span></div>
+    <div class="code" role="img" data-a="code" aria-label="Contoh kode keamanan 7 3 1 2 0 4"><span>7</span><span>3</span><span>1</span><span>2</span><span>0</span><span>4</span></div>
   </div>
 </section>
 
@@ -380,7 +390,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
       <p data-i="dl.linux.p">x86-64. Paket .deb (Ubuntu/Debian), .rpm (Fedora), atau AppImage untuk distro lain.</p>
       <a class="btn btn-blue" href="https://github.com/tcuber11/tcu-flow/releases/latest" data-dl="linux"><svg><use href="#i-download"/></svg><span data-i="dl.linux.btn">Unduh .deb</span></a>
       <ol>
-        <li data-i="dl.linux.1" data-html>Semua paket ada di <a href="https://github.com/tcuber11/tcu-flow/releases/latest" style="color:var(--accent-ink)">halaman rilis</a>; X11 atau Wayland lewat XWayland.</li>
+        <li data-i="dl.linux.1" data-html>Semua paket ada di <a href="https://github.com/tcuber11/tcu-flow/releases/latest">halaman rilis</a>; X11 atau Wayland lewat XWayland.</li>
         <li data-i="dl.linux.2" data-html>Agar dikendalikan: <code>tcuflow --allow-input</code> sekali (akses <em>uinput</em>).</li>
       </ol>
     </article>
@@ -435,7 +445,7 @@ const EN = {
   "hero.h1":"One keyboard.<br>Two computers. <em>One desk.</em>",
   "hero.sub":"Push the cursor through the glowing edge of your screen and it lands on the computer next to it. Keyboard, clipboard and files follow. Mac and Windows, on your own local network.",
   "hero.cta":"Download free","alt.mac":"Also for <a href=\"#unduh\">Windows</a>","alt.win":"Also for <a href=\"#unduh\">macOS</a>","alt.other":"For <a href=\"#unduh\">macOS, Windows, Linux and Android</a>","alt.linux":"Also for <a href=\"#unduh\">macOS, Windows and Android</a>","alt.android":"Also for <a href=\"#unduh\">macOS, Windows and Linux</a>",
-  "dl.linux.p":"x86-64. A .deb (Ubuntu/Debian), .rpm (Fedora), or an AppImage for anything else.","dl.linux.btn":"Download .deb","dl.linux.1":"Every package is on the <a href=\"https://github.com/tcuber11/tcu-flow/releases/latest\" style=\"color:var(--blue-ink)\">release page</a>; X11, or Wayland through XWayland.","dl.linux.2":"To be controlled: run <code>tcuflow --allow-input</code> once (<em>uinput</em> access).",
+  "dl.linux.p":"x86-64. A .deb (Ubuntu/Debian), .rpm (Fedora), or an AppImage for anything else.","dl.linux.btn":"Download .deb","dl.linux.1":"Every package is on the <a href=\"https://github.com/tcuber11/tcu-flow/releases/latest\">release page</a>; X11, or Wayland through XWayland.","dl.linux.2":"To be controlled: run <code>tcuflow --allow-input</code> once (<em>uinput</em> access).",
   "dl.android.p":"Phones and tablets on Android 10+. A touchpad that drives a computer, plus clipboard and file sending.","dl.android.btn":"Download APK","dl.android.1":"Outside the Play Store: allow <em>Install unknown apps</em> for your browser when asked.","dl.android.2":"To let a computer's cursor move onto the phone: follow <em>Set up</em> in the app (Wireless debugging, once).",
   "check.1":"Free and open source","check.2":"No account, no cloud","check.3":"macOS and Windows","check.4":"Clipboard and files cross too",
   "demo.cap":"The cursor enters the glowing edge and appears on the other computer. Push it back out the far side to come home.",
@@ -471,6 +481,13 @@ const EN = {
   "q6":"How is this related to LOKA?","a6":"TCuFlow is built on <a href=\"https://github.com/fanrsd/LOKA\" style=\"color:var(--blue-ink);text-decoration:underline;text-underline-offset:3px\">LOKA by Aufa Nirsad</a> (Apache 2.0), with a different protocol, look and feature scope. The two can't connect to each other.",
   "foot.credit":"Based on <a href=\"https://github.com/fanrsd/LOKA\">LOKA by Aufa Nirsad</a>",
 };
+// names only screen readers hear (aria-label, or alt on images); Indonesian is read from the page
+const EN_A = {
+  nav:"Page", lang:"Language", demo:"Flo crosses from the Mac to Windows", video:"46-second video: how TCuFlow works", code:"Example security code 7 3 1 2 0 4",
+  light:"TCuFlow in light mode: the Discovery panel with two computers, one already linked", dark:"TCuFlow in dark mode",
+};
+const ID_A = {}, nameAttr = el => el.tagName === "IMG" ? "alt" : "aria-label";
+document.querySelectorAll("[data-a]").forEach(el => { ID_A[el.dataset.a] = el.getAttribute(nameAttr(el)); });
 const ID = {};
 document.querySelectorAll("[data-i]").forEach(el => { ID[el.dataset.i] = el.hasAttribute("data-html") ? el.innerHTML : el.textContent; });
 Object.assign(ID, { "alt.mac":"Juga untuk <a href=\"#unduh\">Windows, Linux, dan Android</a>", "alt.win":"Juga untuk <a href=\"#unduh\">macOS, Linux, dan Android</a>", "alt.linux":"Juga untuk <a href=\"#unduh\">macOS, Windows, dan Android</a>", "alt.android":"Juga untuk <a href=\"#unduh\">macOS, Windows, dan Linux</a>", "alt.other":"Untuk <a href=\"#unduh\">macOS, Windows, Linux, dan Android</a>" });
@@ -482,12 +499,12 @@ function setLang(lang) {
   const t = lang === "en" ? EN : ID;
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v == null) return; if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
+  document.querySelectorAll("[data-a]").forEach(el => el.setAttribute(nameAttr(el), (lang === "en" ? EN_A : ID_A)[el.dataset.a]));
   document.getElementById("cta-alt").innerHTML = t["alt." + os];
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   // the promo video exists in both languages; swap it only when it actually changes so a playing one isn't restarted
   const src = document.getElementById("promo-src"), want = lang === "en" ? "promo/promo-en.mp4" : "promo/promo.mp4";
-  if (src && src.getAttribute("src") !== want) { src.setAttribute("src", want); document.getElementById("promo").load(); }
-  document.getElementById("promo").setAttribute("aria-label", lang === "en" ? "46-second video: how TCuFlow works" : "Video 46 detik: cara kerja TCuFlow");
+  if (src && src.getAttribute("src") !== want) { src.setAttribute("src", want); const v = document.getElementById("promo"); v.poster = lang === "en" ? "promo/poster-en.jpg" : "promo/poster.jpg"; v.load(); }
   try { localStorage.setItem("tcuflow.site.lang", lang); } catch {}
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
